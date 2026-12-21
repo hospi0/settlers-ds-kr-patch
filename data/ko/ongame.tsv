@@ -1,0 +1,405 @@
+ONGAME:0	세틀러 2
+ONGAME:1	VENI VIDI VICI - V1.51
+ONGAME:2	Copyright BlueByte 1995-96
+ONGAME:3	한국어판 - 20.12.1996
+ONGAME:100	해상도 - 플레이어
+ONGAME:101	MIDI 번호
+ONGAME:120	게임 메뉴
+ONGAME:121	지도 창
+ONGAME:122	관찰 창
+ONGAME:123	관찰 창
+ONGAME:124	마스터 디버그
+ONGAME:125	게임 끝내기
+ONGAME:126	월드 저장!
+ONGAME:127	마스크 저장!
+ONGAME:128	게임 저장!
+ONGAME:129	게임 불러오기!
+ONGAME:130	0
+ONGAME:131	1
+ONGAME:132	2
+ONGAME:133	3
+ONGAME:134	영어판
+ONGAME:135	독일어판
+ONGAME:136	켜기
+ONGAME:137	끄기
+ONGAME:138	게임 시작
+ONGAME:139	물자 분배
+ONGAME:140	군사
+ONGAME:141	생산 시간
+ONGAME:142	건물
+ONGAME:143	물자 생산
+ONGAME:144	계속
+ONGAME:145	관문 들어가기
+ONGAME:146	모두 선택 해제
+ONGAME:147	생산성
+ONGAME:148	재고
+ONGAME:155	옵션 창
+ONGAME:156	활동 창
+ONGAME:157	지도
+ONGAME:158	관찰 창
+ONGAME:159	관찰 창
+ONGAME:160	마스터 디버그
+ONGAME:161	디버그 출력
+ONGAME:162	지도 준비
+ONGAME:163	출력 제어
+ONGAME:164	디스크
+ONGAME:165	건물
+ONGAME:166	깃발
+ONGAME:167	디버그 풀
+ONGAME:168	디버그 도로
+ONGAME:169	디버그 인물
+ONGAME:170	디버그 주문
+ONGAME:171	디버그 생산물
+ONGAME:172	읽어 주세요!
+ONGAME:173	지도 생성기
+ONGAME:174	물자 분배
+ONGAME:175	메인 메뉴
+ONGAME:176	군사
+ONGAME:177	생산 시간
+ONGAME:178	물자
+ONGAME:179	우편
+ONGAME:180	일지
+ONGAME:181	CD 플레이어
+ONGAME:182	키보드 배치
+ONGAME:183	이게 뭐죠?
+ONGAME:184	도구
+ONGAME:185	종합 통계
+ONGAME:186	디버그 컴퓨터
+ONGAME:187	선박 목록
+ONGAME:188	MIDI 플레이어
+ONGAME:189	운송
+ONGAME:190	게임을 끝낼까요?
+ONGAME:191	게임을 다시 시작할까요?
+ONGAME:192	월드를 저장할까요?
+ONGAME:193	마스크를 저장할까요?
+ONGAME:194	게임을 저장할까요?
+ONGAME:195	게임을 불러올까요?
+ONGAME:196	기본 월드를 저장할까요?
+ONGAME:197	철거할까요?
+ONGAME:198	이 챕터를 끝낼까요?
+ONGAME:200	도움말이 없습니다!
+ONGAME:201	아직 없는 기능입니다!
+ONGAME:202	내부용입니다!
+ONGAME:205	옵션 창
+ONGAME:206	확대 배율 바꾸기
+ONGAME:207	다음 사람 따라가기
+ONGAME:208	지도 창 열기
+ONGAME:209	시작 그림 보기
+ONGAME:210	게임 중 그림 보기
+ONGAME:211	메인 메뉴로
+ONGAME:212	640*480 화소
+ONGAME:213	800*600 화소
+ONGAME:214	1024*768 화소
+ONGAME:215	1280*1024 화소
+ONGAME:216	확인!
+ONGAME:217	취소!
+ONGAME:218	확인?
+ONGAME:219	이동
+ONGAME:220	효과음 켜기/끄기
+ONGAME:221	효과음 크기
+ONGAME:222	음악 켜기/끄기
+ONGAME:223	음악 크기
+ONGAME:224	분배
+ONGAME:225	CD 음악 켜기
+ONGAME:226	CD 음악 끄기
+ONGAME:230	-> 건물 고르기
+ONGAME:231	-> 깃발 세우기
+ONGAME:232	-> 도로 놓기
+ONGAME:233	건물 철거
+ONGAME:234	깃발 뽑기
+ONGAME:235	도로 걷어 내기
+ONGAME:236	공격
+ONGAME:237	정보
+ONGAME:238	지도
+ONGAME:239	-> 작은 건물
+ONGAME:240	-> 중간 건물
+ONGAME:241	-> 큰 건물
+ONGAME:242	-> 광산 파기
+ONGAME:243	깃발 세우기
+ONGAME:244	큰 깃발 세우기
+ONGAME:245	상륙 깃발 세우기
+ONGAME:246	도로 놓기
+ONGAME:247	큰길 놓기
+ONGAME:248	물길 놓기
+ONGAME:249	본부 짓기
+ONGAME:250	창 더 보기
+ONGAME:251	'읽어 주세요' 열기
+ONGAME:252	화면 옵션
+ONGAME:253	건설 보조 모드
+ONGAME:254	지질학자 보내기
+ONGAME:255	정찰병 보내기
+ONGAME:256	전체/부분
+ONGAME:257	건물 이름
+ONGAME:258	본부로 이동
+ONGAME:259	도로 놓기 그만두기
+ONGAME:260	운송
+ONGAME:261	맨 위로
+ONGAME:262	위로
+ONGAME:263	아래로
+ONGAME:264	맨 아래로
+ONGAME:265	공격할 수 없습니다!
+ONGAME:266	공격 병력 수
+ONGAME:267	강한 병사
+ONGAME:268	약한 병사
+ONGAME:269	공격 병력 늘리기
+ONGAME:270	공격 병력 줄이기
+ONGAME:271	공격!
+ONGAME:272	예비 병력
+ONGAME:273	금
+ONGAME:300	식량
+ONGAME:301	철
+ONGAME:302	널빤지
+ONGAME:303	곡물
+ONGAME:304	석탄
+ONGAME:305	물
+ONGAME:306	건설
+ONGAME:307	묶음 1
+ONGAME:308	묶음 2
+ONGAME:309	묶음 3
+ONGAME:310	15분
+ONGAME:311	1시간
+ONGAME:312	4시간
+ONGAME:313	16시간
+ONGAME:314	재생 멈춤
+ONGAME:315	음악 트랙이 없습니다!
+ONGAME:316	<빈 트레이>
+ONGAME:317	챕터
+ONGAME:318	지도
+ONGAME:319	시간
+ONGAME:320	한 곡 모드
+ONGAME:321	무작위 모드
+ONGAME:322	일반 CD 플레이어
+ONGAME:340	세틀러 2 - VENI VIDI VICI
+ONGAME:341	로마 캠페인
+ONGAME:342	지난 게임 이어 하기
+ONGAME:343	게임 불러오기
+ONGAME:344	자유 게임
+ONGAME:345	오프닝
+ONGAME:346	제작진
+ONGAME:347	프로그램 끝내기
+ONGAME:348	자유 게임
+ONGAME:349	플레이어 %ld
+ONGAME:350	참가?
+ONGAME:351	지도자
+ONGAME:352	모드
+ONGAME:353	게임 시작
+ONGAME:354	뒤로
+ONGAME:355	° Blue Byte 1995-96 - 한국어 - V1.51
+ONGAME:356	날짜: %s - %s
+ONGAME:357	시나리오
+ONGAME:358	승리 조건
+ONGAME:359	지도 고르기
+ONGAME:360	"언덕 섬"
+ONGAME:361	"한가운데 전투"
+ONGAME:362	"용의 고원"
+ONGAME:363	"초록 섬"
+ONGAME:364	"네 개의 섬"
+ONGAME:365	"황금열!"
+ONGAME:366	"그리운 옛날"
+ONGAME:367	"산속에서"
+ONGAME:368	"삼각지"
+ONGAME:369	"거북이"
+ONGAME:370	"도랑"
+ONGAME:371	"부적"
+ONGAME:372	"용암 바다"
+ONGAME:373	"고원"
+ONGAME:374	"사막을 건너"
+ONGAME:375	"떡갈나무 숲"
+ONGAME:376	"무인지대 - 손상됨"
+ONGAME:377	"어두운 길"
+ONGAME:378	"강가의 시골"
+ONGAME:379	"검은 골짜기"
+ONGAME:380	(%d x %d) - %d명
+ONGAME:381	최대 %d명
+ONGAME:382	확인
+ONGAME:383	뒤로
+ONGAME:384	게임 목표
+ONGAME:385	없음
+ONGAME:386	지도 3/4 차지
+ONGAME:387	완전 정복
+ONGAME:388	뒤로
+ONGAME:389	옵션
+ONGAME:390	옵션
+ONGAME:391	화면 해상도
+ONGAME:392	%ld바이트 할당. 최대 해상도: %s.
+ONGAME:393	뒤로
+ONGAME:394	캠페인
+ONGAME:395	챕터 고르기
+ONGAME:396	이 챕터 시작
+ONGAME:397	뒤로
+ONGAME:398	챕터 고르기
+ONGAME:399	뒤로
+ONGAME:400	I - 출발
+ONGAME:401	II - 첫 만남
+ONGAME:402	III - 길목
+ONGAME:403	IV - 먼바다에서
+ONGAME:404	V - 황무지에서
+ONGAME:405	VI - 갈라진 나라
+ONGAME:406	VII - 뱀
+ONGAME:407	VIII - 바닷길
+ONGAME:408	IX - 잿빛 섬
+ONGAME:409	X - 마지막 관문
+ONGAME:410	데모 시작
+ONGAME:411	연습 시작
+ONGAME:412	새로운 점
+ONGAME:413	마우스:
+ONGAME:414	마우스 I - COM1 마우스 드라이버
+ONGAME:415	마우스 I - COM2 마우스 드라이버
+ONGAME:416	마우스 II - COM1
+ONGAME:417	마우스 II - COM2
+ONGAME:418	켜기
+ONGAME:419	끄기
+ONGAME:420	차례대로
+ONGAME:421	무작위
+ONGAME:422	챕터 %d 임무를 무사히 마쳤습니다.
+ONGAME:423	탐험
+ONGAME:424	시작 위치
+ONGAME:425	본부 물자
+ONGAME:426	적음
+ONGAME:427	보통
+ONGAME:428	많음
+ONGAME:429	동맹
+ONGAME:430	모두 대 모두
+ONGAME:431	사람 대 컴퓨터
+ONGAME:432	사람 대 사람
+ONGAME:433	메모리가 모자랍니다!
+ONGAME:434	
+ONGAME:435	
+ONGAME:450	모든 소식
+ONGAME:451	군사 소식
+ONGAME:452	지질학자 소식
+ONGAME:453	경제
+ONGAME:454	기타
+ONGAME:455	Dummy 3
+ONGAME:456	처음 소식
+ONGAME:457	이전 소식
+ONGAME:458	다음 소식
+ONGAME:459	마지막 소식
+ONGAME:460	그곳으로 이동
+ONGAME:461	소식 지우기
+ONGAME:462	군사 건물에 병사 배치됨
+ONGAME:463	%s 발견.
+ONGAME:464	철
+ONGAME:465	금
+ONGAME:466	석탄
+ONGAME:467	화강암
+ONGAME:468	물
+ONGAME:469	소식 없음
+ONGAME:470	적이 공격해 옵니다!
+ONGAME:471	-
+ONGAME:472	-
+ONGAME:473	30분 동안@저장하지 않았습니다.
+ONGAME:474	60분 동안@저장하지 않았습니다.
+ONGAME:475	-
+ONGAME:476	소식: %ld/%ld - 시간: %ld:%2.2ld:%2.2ld
+ONGAME:477	새 건물 종류:
+ONGAME:478	비상 계획을@시작했습니다!
+ONGAME:479	비상 계획을@해제했습니다!
+ONGAME:480	창고가 완성되었습니다
+ONGAME:481	이 광산은@바닥났습니다
+ONGAME:482	우물이@말랐습니다
+ONGAME:483	배를 지을@자리가 없습니다
+ONGAME:484	배가 완성되었습니다
+ONGAME:485	저장하기
+ONGAME:486	적 건물을@빼앗았습니다
+ONGAME:487	건물을@적에게 빼앗겼습니다
+ONGAME:488	물고기가@더 없습니다
+ONGAME:489	돌이@더 없습니다
+ONGAME:490	원정선이@출항 준비를 마쳤습니다
+ONGAME:491	원정선이@상륙했습니다
+ONGAME:492	전망대에@병사가 들어왔습니다
+ONGAME:493	임무
+ONGAME:494	이 건물 때문에@영토를 잃었습니다
+ONGAME:495	투석기가@우리를 포격합니다!
+ONGAME:500	신병 줄이기
+ONGAME:501	신병 늘리기
+ONGAME:502	다음 쪽
+ONGAME:503	건물 철거
+ONGAME:504	정보
+ONGAME:505	건설 순서
+ONGAME:506	지질학자 보내기
+ONGAME:507	정찰병 보내기
+ONGAME:508	깃발 지우기
+ONGAME:509	공격
+ONGAME:510	약한 방어
+ONGAME:511	강한 방어
+ONGAME:512	소극적 방어
+ONGAME:513	적극적 방어
+ONGAME:514	공격 병력 줄이기
+ONGAME:515	공격 병력 늘리기
+ONGAME:516	나라 안쪽
+ONGAME:517	나라 중심
+ONGAME:518	국경 지대
+ONGAME:519	배/보트
+ONGAME:520	국토 크기
+ONGAME:521	건물
+ONGAME:522	주민
+ONGAME:523	물자
+ONGAME:524	군사력
+ONGAME:525	금
+ONGAME:526	생산성
+ONGAME:527	물리친 적
+ONGAME:528	처음 배
+ONGAME:529	이전 배
+ONGAME:530	다음 배
+ONGAME:531	마지막 배
+ONGAME:532	배로 이동
+ONGAME:533	배가 없습니다
+ONGAME:534	목적지 항구로
+ONGAME:535	원정 시작
+ONGAME:536	북
+ONGAME:537	북서
+ONGAME:538	북동
+ONGAME:539	남동
+ONGAME:540	남서
+ONGAME:541	남
+ONGAME:542	정착지 세우기
+ONGAME:543	기본값 쓰기
+ONGAME:544	(비어 있음)
+ONGAME:545	생산 켜기/끄기
+ONGAME:546	(멈춤)
+ONGAME:547	창고에서 꺼내기
+ONGAME:548	보관 멈추기
+ONGAME:549	(건설 중)
+ONGAME:550	(병사 1명)
+ONGAME:551	(병사 %d명)
+ONGAME:552	원정 취소
+ONGAME:553	모두 선택
+ONGAME:554	도움말
+ONGAME:555	자동 저장
+ONGAME:556	끄기
+ONGAME:557	15분
+ONGAME:558	30분
+ONGAME:559	60분
+ONGAME:560	120분
+ONGAME:561	게임 끝
+ONGAME:562	게임 계속
+ONGAME:563	게임 끝내기
+ONGAME:564	승자:
+ONGAME:565	승자들:
+ONGAME:566	남은 메모리: %ld바이트
+ONGAME:567	사용 메모리: %ld + %ld = %ld
+ONGAME:568	메모리: %ld
+ONGAME:569	GTXT_WIN_COMPUSA
+ONGAME:570	끝
+ONGAME:571	교역로
+ONGAME:572	새 교역로
+ONGAME:573	세계 캠페인
+ONGAME:574	시작
+ONGAME:575	내 지도
+ONGAME:576	옛 지도
+ONGAME:577	새 지도
+ONGAME:578	제작:
+ONGAME:579	너비
+ONGAME:580	높이
+ONGAME:581	이 대륙을 다스리게 되었습니다!
+ONGAME:582	세계를 다스리게 되었습니다!
+ONGAME:583	M
+ONGAME:584	M
+ONGAME:585	M
+ONGAME:586	M
+ONGAME:587	M
+ONGAME:588	M
+ONGAME:589	M
+ONGAME:590	M
+ONGAME:591	잘못된 지도

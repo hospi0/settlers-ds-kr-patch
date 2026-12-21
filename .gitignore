@@ -1,0 +1,13 @@
+# 허용 목록: 소스·문서·번역만(ROM·스테이트·빌드·원문 추출 금지)
+*
+!.gitignore
+!README.md
+!tools/
+!tools/*.py
+!docs/
+!docs/*.md
+!data/
+!data/ko/
+!data/ko/*.tsv
+!data/charmap_v09.tsv
+!.gitattributes

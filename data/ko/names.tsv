@@ -1,0 +1,256 @@
+NAMES:0	나무
+NAMES:1	널빤지
+NAMES:2	돌
+NAMES:3	돼지
+NAMES:4	곡물
+NAMES:5	밀가루
+NAMES:6	물고기
+NAMES:7	햄
+NAMES:8	빵
+NAMES:9	물
+NAMES:10	맥주
+NAMES:11	석탄
+NAMES:12	철광석
+NAMES:13	금
+NAMES:14	철
+NAMES:15	금화
+NAMES:16	집게
+NAMES:17	도끼
+NAMES:18	톱
+NAMES:19	곡괭이
+NAMES:20	망치
+NAMES:21	삽
+NAMES:22	도가니
+NAMES:23	낚싯대
+NAMES:24	낫
+NAMES:25	고기칼
+NAMES:26	밀대
+NAMES:27	활
+NAMES:28	검
+NAMES:29	방패
+NAMES:30	보트
+NAMES:50	나무꾼 오두막
+NAMES:51	산림관리인 오두막
+NAMES:52	채석장
+NAMES:53	어부 오두막
+NAMES:54	사냥꾼 오두막
+NAMES:55	제재소
+NAMES:56	농장
+NAMES:57	양돈장
+NAMES:58	당나귀 사육장
+NAMES:59	도축장
+NAMES:60	방앗간
+NAMES:61	빵집
+NAMES:62	제철소
+NAMES:63	공구 공방
+NAMES:64	대장간
+NAMES:65	조폐소
+NAMES:66	조선소
+NAMES:67	양조장
+NAMES:68	금광
+NAMES:69	철광
+NAMES:70	탄광
+NAMES:71	화강암 광산
+NAMES:72	창고
+NAMES:73	항구
+NAMES:74	본부
+NAMES:75	막사
+NAMES:76	경비소
+NAMES:77	감시탑
+NAMES:78	요새
+NAMES:79	전망대
+NAMES:80	우물
+NAMES:81	투석기
+NAMES:120	일꾼
+NAMES:121	나무꾼
+NAMES:122	어부
+NAMES:123	산림관리인
+NAMES:124	목수
+NAMES:125	석공
+NAMES:126	사냥꾼
+NAMES:127	농부
+NAMES:128	방앗간지기
+NAMES:129	제빵사
+NAMES:130	도축업자
+NAMES:131	광부
+NAMES:132	양조업자
+NAMES:133	양돈업자
+NAMES:134	당나귀 사육사
+NAMES:135	제련공
+NAMES:136	주조공
+NAMES:137	공구장이
+NAMES:138	무기장이
+NAMES:139	건축가
+NAMES:140	땅 고르는 일꾼
+NAMES:141	지질학자
+NAMES:142	이병
+NAMES:143	상병
+NAMES:144	병장
+NAMES:145	장교
+NAMES:146	장군
+NAMES:147	정찰병
+NAMES:148	배 목수
+NAMES:149	짐 당나귀
+NAMES:160	로마인
+NAMES:161	바이킹
+NAMES:162	일본인
+NAMES:163	아프리카인
+NAMES:170	사람
+NAMES:171	사람
+NAMES:172	컴퓨터
+NAMES:180	나무
+NAMES:181	널빤지
+NAMES:182	돌
+NAMES:183	식량
+NAMES:184	물
+NAMES:185	맥주
+NAMES:186	석탄
+NAMES:187	철광석
+NAMES:188	금
+NAMES:189	철
+NAMES:190	금화
+NAMES:191	도구
+NAMES:192	무기
+NAMES:193	보트
+NAMES:200	넵투누스
+NAMES:201	마르스
+NAMES:202	아폴로
+NAMES:203	베누스
+NAMES:204	디아나
+NAMES:205	유피테르
+NAMES:206	플루토
+NAMES:207	사투르누스
+NAMES:208	율리우스 카이사르
+NAMES:209	옥타비아누스
+NAMES:210	아우구스투스
+NAMES:211	유노
+NAMES:212	티베리우스
+NAMES:213	칼리굴라
+NAMES:214	클라우디우스
+NAMES:215	네로
+NAMES:216	갈바
+NAMES:217	오토
+NAMES:218	비텔리우스
+NAMES:219	베스파시아누스
+NAMES:220	티투스
+NAMES:221	도미티아누스
+NAMES:222	네르바
+NAMES:223	트라야누스
+NAMES:224	로물루스
+NAMES:225	레무스
+NAMES:226	베스타
+NAMES:227	라토니아
+NAMES:228	파우스툴루스
+NAMES:229	아물리우스
+NAMES:230	브루투스
+NAMES:231	퀴리누스
+NAMES:232	바운티
+NAMES:233	라티움
+NAMES:234	카밀라
+NAMES:235	갈루스
+NAMES:236	스파르타
+NAMES:237	벤허
+NAMES:238	폰티우스
+NAMES:250	옥타비아누스
+NAMES:251	율리우스
+NAMES:252	브루투스
+NAMES:253	에리크
+NAMES:254	크누트
+NAMES:255	올로프
+NAMES:256	야마우치
+NAMES:257	쓰나미
+NAMES:258	하키라와시
+NAMES:259	샤카
+NAMES:260	토도
+NAMES:261	음가 차
+A9P:8	게임 빠르게
+A9P:9	게임 느리게
+A9P:10	편지: %ld/%ld, %ld:%2.2ld:%2.2ld
+A9P:11	이전 쪽
+A9P:12	일시 정지
+A9P:13	플로더 맵
+A9P:14	불러오는 중...
+A9P:15	게임 저장 중...: %d%s\n\n\n전원을 끄거나\n게임 카드를 만지지 마세요.
+A9P:16	오류!
+A9P:17	저장 파일이 손상되어\n삭제했습니다!
+A9P:18	자료를 읽을 수 없습니다.\n\n 전원을 끄고\n\n DS 카드를 다시 꽂아 주세요.
+A9P:19	자료를 쓸 수 없습니다.\n\n 전원을 끄고\n\n DS 카드를 다시 꽂아 주세요.
+A9P:20	저장 파일을 덮어쓸까요?
+A9P:21	게임 카드가 빠졌습니다.\n\n 전원을 끄고\n\n 게임 카드를 다시 꽂아 주세요.
+A9M:0	I - 출발
+A9M:1	II - 첫 만남
+A9M:2	III - 길목
+A9M:3	IV - 먼바다에서
+A9M:4	V - 황무지에서
+A9M:5	VI - 갈라진 나라
+A9M:6	VII - 뱀
+A9M:7	VIII - 바닷길
+A9M:8	IX - 잿빛 섬
+A9M:9	X - 마지막 관문
+A9M:10	아프리카
+A9M:11	오스트레일리아
+A9M:12	유럽
+A9M:13	그린란드
+A9M:14	일본
+A9M:15	북아메리카
+A9M:16	북아시아
+A9M:17	남아메리카
+A9M:18	남아시아
+A9M:19	언덕 섬
+A9M:20	한가운데 전투
+A9M:21	초록 섬
+A9M:22	골드러시
+A9M:23	산속에서
+A9M:24	삼각지
+A9M:25	거북이
+A9M:26	용암 호수
+A9M:27	평원
+A9M:28	떡갈나무 숲
+A9M:29	강의 땅
+A9M:30	어두운 길
+A9M:31	고리
+A9M:32	토르의 섬
+A9M:33	팬케이크
+A9M:34	낙원 섬
+A9M:35	초록 들판
+A9M:36	추운 시절
+A9M:37	죽은 땅
+A9M:38	전갈
+A9M:39	관문에서 관문으로
+A9M:40	모험의 땅
+A9M:41	세 섬
+A9M:42	북녘의 냉기
+A9M:43	알래스카 전투
+A9M:44	바나나 공화국
+A9M:45	경주
+A9M:46	얼음 전투
+A9M:47	나쁜 이웃
+A9M:48	초토
+A9M:49	적과 추위
+A9M:50	활
+A9M:51	피오르
+A9M:52	극지 바다에서
+A9M:53	무인도
+A9M:54	우리 안의 적
+A9M:55	플로더의 섬
+A9M:56	중앙 산괴
+A9M:57	휴가 기분
+A9M:58	큰 섬
+A9M:59	섬 고리
+A9M:60	아이슬란드 전투
+A9M:61	섬 사슬
+A9M:62	보석
+A9M:63	랑엘란 섬
+A9M:64	화산 전투
+A9M:65	뜨거운 재
+A9M:66	불의 세례
+A9M:67	차가운 극해
+A9M:68	셋 대 하나
+A9M:69	컴퓨터와 전투
+A9M:70	광장
+A9M:71	금을 건 전투
+A9M:72	나무꾼들
+A9M:73	섬 미로
+A9M:74	외계인
+A9M:75	물 위의 전투
+A9E:0	자료를 읽을 수 없습니다.\n\n 전원을 끄고\n\n DS 카드를 다시 꽂아 주세요.
