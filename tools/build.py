@@ -465,31 +465,20 @@ def main():
         for p in range(NP): extra.append(('%s_%02d' % (fam, p), page(cm[p * PER:(p + 1) * PER], maker, w, h)))
     dat = bytes(r.getFileByName('data/RESOURCE.DAT')); idx = bytes(r.getFileByName('data/RESOURCE.IDX'))
     nd, ni = resource(dat, idx, extra)
-    # ②-2 언어 선택 화면(12-22 하스피 «한국어 그건 넣어야지»): font14 빈 칸 { | } = 한·국·어(굵게) → font14 를 DAT 끝으로 옮겨 IDX 위치만 바꿈
+    # ②-2 언어 선택 화면(12-22 하스피 «한국어 그건 넣어야지») — 언어 이름은 font11 로 찍힘(스테이트 확인: font14 객체 없음) → 문자열만 한글 부호로
     import langgfx, lst
-    nd = bytearray(nd); ni = bytearray(ni); n14 = [k for k in range(struct.unpack_from('<I', ni, 0)[0]) if ni[4 + 28 * k:20 + 28 * k].split(b'\0')[0] == b'font14']; assert len(n14) == 1
-    o14 = struct.unpack_from('<I', ni, 4 + 28 * n14[0] + 16)[0]; (fw, fh), G14, e14 = s2font.parse(dat[o14:0x9dfe]); assert o14 == 0x5e43 and len(G14) == 224
-    f14 = bytearray(dat[o14:o14 + 4])
-    for k, g in enumerate(G14):
-        c = k + 0x20
-        if c in (0x7B, 0x7C, 0x7D):
-            assert g is None; rows, W, H = langgfx.hanglyph('한국어'[c - 0x7B]); f14 += rec(rows, W, H)
-        else: f14 += dat[o14 + g['at']:o14 + g['at'] + 20 + len(g['data'])] if g else b'\0\0'
-    assert len(s2font.parse(bytes(f14))[1]) == 224
-    while len(nd) % 4: nd.append(0)
-    struct.pack_into('<I', ni, 4 + 28 * n14[0] + 16, len(nd)); nd += f14
-    r.setFileByName('data/RESOURCE.DAT', bytes(nd)); r.setFileByName('data/RESOURCE.IDX', bytes(ni))
+    r.setFileByName('data/RESOURCE.DAT', nd); r.setFileByName('data/RESOURCE.IDX', ni)
     # 영국 국기 iocon_400 → 태극기(IO.DAT 끝에 새 기록, IDX 위치만 바꿈)
     iod = bytearray(r.getFileByName('data/io/IO.DAT')); iox = bytearray(r.getFileByName('data/io/IO.IDX')); nio = struct.unpack_from('<I', iox, 0)[0]
     k400 = [k for k in range(nio) if iox[4 + 28 * k:20 + 28 * k].split(b'\0')[0] == b'iocon_400']; assert len(k400) == 1
     o400 = struct.unpack_from('<I', iox, 4 + 28 * k400[0] + 16)[0]; ty, nx, ny, u1, w4, h4, u24, ln4 = struct.unpack_from('<HhhIHHHI', iod, o400); assert (ty, w4, h4) == (2, 32, 18)
-    body = lst.encode(langgfx.flag(aa=False)); assert lst.pixels(dict(w=32, h=18, data=body)) == langgfx.flag(aa=False)
+    body = lst.encode(langgfx.flag_svg()); assert lst.pixels(dict(w=32, h=18, data=body)) == langgfx.flag_svg()
     while len(iod) % 4: iod.append(0)
     struct.pack_into('<I', iox, 4 + 28 * k400[0] + 16, len(iod)); iod += struct.pack('<HhhIHHHI', ty, nx, ny, u1, w4, h4, u24, len(body)) + body
     r.setFileByName('data/io/IO.DAT', bytes(iod)); r.setFileByName('data/io/IO.IDX', bytes(iox))
-    # 오버레이 0 «English» → «{|}»(같은 자리, 남는 바이트 0)
+    # 오버레이 0 «English» → «한국어»(한글 부호 6바이트, 같은 자리, 남는 바이트 0)
     ov0 = r.loadArm9Overlays()[0]; assert not ov0.compressed; ob = bytearray(r.files[ov0.fileID]); j = ob.find(b'Deutsch\0English\0'); assert j > 0 and ob.count(b'English\0') == 1
-    ob[j + 8:j + 16] = b'{|}'.ljust(8, b'\0'); r.files[ov0.fileID] = bytes(ob)
+    kb = encode('한국어', cm); assert len(kb) < 8; ob[j + 8:j + 16] = kb.ljust(8, b'\0'); r.files[ov0.fileID] = bytes(ob)
     # ③ 글 파일
     nfile = 0
     for nm in ('ONGAME', 'NAMES') + tuple('MISS_%03d' % k for k in range(11)):

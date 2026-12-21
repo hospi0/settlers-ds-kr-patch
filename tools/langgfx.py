@@ -37,6 +37,37 @@ def flag(W=32, H=18, S=8, aa=True):
     return out
 
 
+PALSET = {0: (0, 0, 0), 127: (239, 251, 255), 123: (183, 195, 203), 222: (235, 219, 203), 136: (255, 0, 0), 137: (215, 0, 0), 57: (195, 35, 35), 131: (0, 0, 175), 159: (115, 79, 143)}
+
+
+def flag_svg(W=32, H=18, FW=27, S=16):
+    """하스피가 준 태극기 SVG(work/taegukgi.svg, viewBox -36 -24 72 48) 도형을 좌표로 직접 그림 — 3:2 를 FW×H 로, 양옆 흰 여백 → W×H · 점마다 S×S 평균 → 국기 팔레트 색 중 가장 가까운 것"""
+    h, fw = H * S, FW * S; ys, xs = np.mgrid[0:h, 0:fw] + 0.5; X = xs / fw * 72 - 36; Y = ys / h * 48 - 24
+    rgb = np.ones((h, fw, 3)); BLK, RD, BL = (0, 0, 0), (0xcd / 255, 0x2e / 255, 0x3a / 255), (0, 0x47 / 255, 0xa0 / 255)
+    def loc(a):                                                                         # 화면 → 회전 그룹 안 좌표(rotate(a) 의 역)
+        t = math.radians(-a); return X * math.cos(t) - Y * math.sin(t), X * math.sin(t) + Y * math.cos(t)
+    def bars(x, y):
+        m = np.zeros(X.shape, bool)
+        for yy in (-25, -22, -19, 19, 22, 25): m |= (np.abs(y - yy) <= 1) & (np.abs(x) <= 6)
+        return m
+    def vline(x, y, y0, y1): return (np.abs(x) <= 0.5) & (y >= y0) & (y <= y1)
+    x, y = loc(-56.31); rgb[bars(x, y)] = BLK; rgb[vline(x, y, 17, 27)] = 1
+    big = x * x + y * y <= 144; rgb[big] = RD
+    blue = big & (x < 0); blue &= ~((x * x + (y + 6) ** 2 <= 36) & (x < 0)); blue |= (x * x + (y - 6) ** 2 <= 36) & (x > 0); rgb[blue] = BL
+    x, y = loc(-123.69); rgb[bars(x, y)] = BLK
+    for a, b in ((-23.5, -20.5), (17, 20.5), (23.5, 26.5)): rgb[vline(x, y, a, b)] = 1
+    cls = np.zeros((h, fw), np.int8)                                                   # 0 흰 1 검정 2 빨강 3 파랑
+    cls[(rgb == BLK).all(-1)] = 1; cls[(rgb == RD).all(-1)] = 2; cls[(rgb == BL).all(-1)] = 3
+    cov = [(cls == k).reshape(H, S, FW, S).mean(axis=(1, 3)) for k in range(4)]
+    out = [[127] * W for _ in range(H)]; L = (W - FW) // 2
+    for yy in range(H):
+        for xx in range(FW):
+            bk, rd, bl = cov[1][yy, xx], cov[2][yy, xx], cov[3][yy, xx]
+            v = (136 if rd >= bl else 131) if rd + bl >= 0.45 else (0 if bk >= 0.45 else (123 if bk >= 0.2 else 127))
+            out[yy][L + xx] = v
+    return out
+
+
 def hanglyph(ch, bold=True):
     """font14(12×14, 몸 P0·음영 P2) 한글 — 갈무리11, 몸 줄 1~11"""
     a, ys, xs = build.bitmap(ch, 'Galmuri11.ttf', 12); x0, y0 = xs.min(), ys.min(); hh = ys.max() - y0 + 1; ww = xs.max() - x0 + 1; assert hh <= 11, (ch, hh)
