@@ -75,3 +75,11 @@ def hanglyph(ch, bold=True):
     if bold: m[:, 1:] |= m[:, :-1].copy()                                      # 1칸 겹쳐 굵게(영어 font14 획 2칸 — 갈무리11 굵게는 금지 규칙)
     sh = np.zeros_like(m); sh[1:, 1:] = m[:-1, :-1]; sh &= ~m
     return [[('P', 0) if m[y, x] else (('P', 2) if sh[y, x] else None) for x in range(W)] for y in range(H)], W, H
+
+
+def hanglyph11(ch):
+    """font11(10×11) 언어 이름용 굵은 한글 — 영어 font11 처럼 획 2칸: 원래 획 = 위 절반 P0·아래 절반 P1, 오른쪽 덧칸 = P2 · 몸 줄 0~9"""
+    a, ys, xs = build.bitmap(ch, 'Galmuri9.ttf', 10); x0, y0 = xs.min(), ys.min(); hh = ys.max() - y0 + 1; ww = xs.max() - x0 + 1; assert hh <= 10, (ch, hh)
+    W, H = ww + 2, 11; m = np.zeros((H, W), bool); m[10 - hh:10, 0:ww] = a[y0:y0 + hh, x0:x0 + ww]
+    add = np.zeros_like(m); add[:, 1:] = m[:, :-1]; add &= ~m; mid = 10 - hh + hh // 2
+    return [[('P', 0 if y < mid else 1) if m[y, x] else (('P', 2) if add[y, x] else None) for x in range(W)] for y in range(H)], W, H

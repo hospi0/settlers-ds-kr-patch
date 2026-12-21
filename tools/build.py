@@ -467,7 +467,18 @@ def main():
     nd, ni = resource(dat, idx, extra)
     # ②-2 언어 선택 화면(12-22 하스피 «한국어 그건 넣어야지») — 언어 이름은 font11 로 찍힘(스테이트 확인: font14 객체 없음) → 문자열만 한글 부호로
     import langgfx, lst
-    r.setFileByName('data/RESOURCE.DAT', nd); r.setFileByName('data/RESOURCE.IDX', ni)
+    #   12-22 하스피 «다른 폰트랑 색상 디자인 비슷하게» → font11 빈 칸 { | } = 영어 font11 꾸밈(2칸 획, P0·P1 몸 + P2 오른쪽 음영)의 한·국·어 · font11 을 DAT 끝으로 옮기고 IDX 위치만(이름으로 적재 = 쪽 글꼴과 같은 길)
+    nd = bytearray(nd); ni = bytearray(ni); kf = [k for k in range(struct.unpack_from('<I', ni, 0)[0]) if ni[4 + 28 * k:20 + 28 * k].split(b'\0')[0] == b'font11']; assert len(kf) == 1
+    of = struct.unpack_from('<I', ni, 4 + 28 * kf[0] + 16)[0]; (fw, fh), GF, ef = s2font.parse(dat[of:0x2ff7]); assert of == 0 and len(GF) == 224
+    f11 = bytearray(dat[of:of + 4])
+    for k, g in enumerate(GF):
+        c = k + 0x20
+        if c in (0x7B, 0x7C, 0x7D): assert g is None; rows, W, H = langgfx.hanglyph11('한국어'[c - 0x7B]); f11 += rec(rows, W, H)
+        else: f11 += dat[of + g['at']:of + g['at'] + 20 + len(g['data'])] if g else b'\0\0'
+    assert len(s2font.parse(bytes(f11))[1]) == 224
+    while len(nd) % 4: nd.append(0)
+    struct.pack_into('<I', ni, 4 + 28 * kf[0] + 16, len(nd)); nd += f11
+    r.setFileByName('data/RESOURCE.DAT', bytes(nd)); r.setFileByName('data/RESOURCE.IDX', bytes(ni))
     # 영국 국기 iocon_400 → 태극기(IO.DAT 끝에 새 기록, IDX 위치만 바꿈)
     iod = bytearray(r.getFileByName('data/io/IO.DAT')); iox = bytearray(r.getFileByName('data/io/IO.IDX')); nio = struct.unpack_from('<I', iox, 0)[0]
     k400 = [k for k in range(nio) if iox[4 + 28 * k:20 + 28 * k].split(b'\0')[0] == b'iocon_400']; assert len(k400) == 1
@@ -476,9 +487,9 @@ def main():
     while len(iod) % 4: iod.append(0)
     struct.pack_into('<I', iox, 4 + 28 * k400[0] + 16, len(iod)); iod += struct.pack('<HhhIHHHI', ty, nx, ny, u1, w4, h4, u24, len(body)) + body
     r.setFileByName('data/io/IO.DAT', bytes(iod)); r.setFileByName('data/io/IO.IDX', bytes(iox))
-    # 오버레이 0 «English» → «한국어»(한글 부호 6바이트, 같은 자리, 남는 바이트 0)
+    # 오버레이 0 «English» → «{|}» = font11 의 굵은 한·국·어(같은 자리, 남는 바이트 0)
     ov0 = r.loadArm9Overlays()[0]; assert not ov0.compressed; ob = bytearray(r.files[ov0.fileID]); j = ob.find(b'Deutsch\0English\0'); assert j > 0 and ob.count(b'English\0') == 1
-    kb = encode('한국어', cm); assert len(kb) < 8; ob[j + 8:j + 16] = kb.ljust(8, b'\0'); r.files[ov0.fileID] = bytes(ob)
+    ob[j + 8:j + 16] = b'{|}'.ljust(8, b'\0'); r.files[ov0.fileID] = bytes(ob)
     # ③ 글 파일
     nfile = 0
     for nm in ('ONGAME', 'NAMES') + tuple('MISS_%03d' % k for k in range(11)):
