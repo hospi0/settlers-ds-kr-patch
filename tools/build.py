@@ -472,6 +472,18 @@ def main():
         tr = {i: encode(K['%s:%d' % (nm, i)], cm) for i, o in enumerate(offs) if o}; r.setFileByName(p, retable(raw, tr)); nfile += 1
     for p in sorted(x for x in (l.split('\t')[0] for l in open(os.path.join(ROOT, 'work', 'files.txt'), encoding='utf-8')) if x.startswith('data/online/') and x.endswith('.ENG')):
         k = os.path.basename(p)[:-4]; r.setFileByName(p, encode(K[k], cm) + b'\x1a\r\n'); nfile += 1
+    # ③-2 지도 파일 머리 이름(20바이트, 원판부터 독일어 — 로딩 화면에 찍힘, 12-22 하스피 «Es geht los») = 지도 목록 이름표 A9M 번역
+    MAPF = (['maps/MISS2%02d.WLD' % k for k in range(10)] + ['maps2/%s.WLD' % n for n in 'AFRICA AUSTRA EUROPE GREEN JAPAN NAMERICA NASIA SAMERICA SASIA'.split()]
+            + ['maps3/AKARTE%s.WLD' % n for n in '00 01 03 05 07 08 - - 13 15 16 17'.split()] + ['maps4/KARTE%s.WLD' % n for n in '01 02 03 04 05 06 08 09 10 12'.split()]
+            + ['flodder/%s.SWD' % n for n in ('3INSELN ABHANG ALASKA BANANE BERGKREU BLIZZARD BOESE BURNING COLDDAYS DERBOGEN DERFJORD DIEBUCHT DIEOASE FEINDE FLOINSEL '
+                                               'FLUSSISL GRANCAN GROINSEL INSRING ISLAND ISLKETTE KLEINOD LANGELND LAVALND1 LAVALND2 LAVALND3 NORDMEER NORGE PCFEINDE RONDELL RUNDINSL THEWOOD - UFO WASSISL').split()])
+    assert len(MAPF) == 76; nmap = 0
+    for k, f in enumerate(MAPF):
+        if '-' in f: continue                           # 이름표만 있고 파일 없음(Turtle·Lava Lake·Island Maze)
+        p = 'data/' + f; raw = bytearray(r.getFileByName(p)); assert raw[:10] == b'WORLD_V1.0', p
+        b = encode(K['A9M:%d' % k], cm); assert len(b) <= 20, (p, len(b))
+        raw[10:30] = b.ljust(20, b'\0'); r.setFileByName(p, bytes(raw)); nmap += 1
+    assert nmap == 73, nmap
     # ④ ARM9
     a9 = bytearray(r.arm9); orig = bytes(a9); allowed = []
     def put(addr, b, why): o = addr - B; a9[o:o + len(b)] = b; allowed.append((addr, addr + len(b), why))
@@ -513,7 +525,7 @@ def main():
     r.arm9 = bytes(a9)
     os.makedirs(os.path.dirname(OUT), exist_ok=True); r.saveToFile(OUT); m = hashlib.md5(open(OUT, 'rb').read()).hexdigest()
     open(os.path.join(ROOT, 'data', 'charmap.tsv'), 'w', encoding='utf-8', newline='\n').write('글자\t번호\t부호\n' + ''.join('%s\t%d\t%02X%02X\n' % (c, n, 0x80 + n // PER, 0x80 + n % PER) for n, c in enumerate(cm)))
-    print('글꼴 쪽 %d · 글 파일 %d · 실행 파일 문구 %d · 훅 코드 %d+%d B · ARM9 바뀐 바이트 %d · %s' % (len(extra), nfile, nstr, len(code), len(code2), len(diff), {k: hex(v) for k, v in sym.items()}))
+    print('지도 이름 %d · 글꼴 쪽 %d · 글 파일 %d · 실행 파일 문구 %d · 훅 코드 %d+%d B · ARM9 바뀐 바이트 %d · %s' % (nmap, len(extra), nfile, nstr, len(code), len(code2), len(diff), {k: hex(v) for k, v in sym.items()}))
     print('출력', OUT, m)
     if '--install' in sys.argv:
         open(INST, 'wb').write(open(OUT, 'rb').read()); assert hashlib.md5(open(INST, 'rb').read()).hexdigest() == m; print('✅ F:', INST, m)
