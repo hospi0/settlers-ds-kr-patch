@@ -473,7 +473,7 @@ def main():
     f11 = bytearray(dat[of:of + 4])
     for k, g in enumerate(GF):
         c = k + 0x20
-        if c in (0x7B, 0x7C, 0x7D): assert g is None; rows, W, H = langgfx.hanglyph11('한국어'[c - 0x7B]); f11 += rec(rows, W, H)
+        if c in (0x7B, 0x7C, 0x7D): assert g is None; rows, W, H = langgfx.word11()[c - 0x7B]; f11 += rec(rows, W, H)      # 나눔명조 아주굵게(하스피 4번)
         else: f11 += dat[of + g['at']:of + g['at'] + 20 + len(g['data'])] if g else b'\0\0'
     assert len(s2font.parse(bytes(f11))[1]) == 224
     while len(nd) % 4: nd.append(0)

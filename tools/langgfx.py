@@ -83,3 +83,22 @@ def hanglyph11(ch):
     W, H = ww + 2, 11; m = np.zeros((H, W), bool); m[10 - hh:10, 0:ww] = a[y0:y0 + hh, x0:x0 + ww]
     add = np.zeros_like(m); add[:, 1:] = m[:, :-1]; add &= ~m; mid = 10 - hh + hh // 2
     return [[('P', 0 if y < mid else 1) if m[y, x] else (('P', 2) if add[y, x] else None) for x in range(W)] for y in range(H)], W, H
+
+
+MYEONGJO = 'C:/claude/utils/font/nanum-myeongjo/NanumMyeongjoExtraBold.ttf'     # 12-22 하스피 «고풍스러운 거» → 후보 4번(나눔명조 아주굵게 11점, OFL)
+
+
+def word11(word='한국어', path=MYEONGJO, size=11.5, th=0.4, S=8):
+    """font11 언어 이름용 — 8배로 부드럽게 그려 덮인 비율 ≥ th 만 점(11점 단색은 힌팅이 «한» ㅏ 를 깎음) · 낱말 전체 세로 범위(기준선 공유)로 글자마다 자름 · 11줄 칸, 위 절반 P0·아래 P1·오른쪽 음영 P2"""
+    fnt = ImageFont.truetype(path, int(round(size * S)))
+    def ink(t):
+        im = Image.new('L', (96 * S, 32 * S)); d = ImageDraw.Draw(im); d.text((4 * S, 6 * S), t, font=fnt, fill=255)
+        return np.asarray(im, float).reshape(32, S, 96, S).mean(axis=(1, 3)) / 255 >= th
+    ys = np.nonzero(ink(word).any(1))[0]; top, bot = ys.min(), ys.max(); H = 11; assert bot - top + 1 <= H, bot - top + 1
+    out = []
+    for ch in word:
+        a = ink(ch)[top:bot + 1]; xs = np.nonzero(a.any(0))[0]; a = a[:, xs.min():xs.max() + 1]; hh, ww = a.shape
+        W = ww + 2; m = np.zeros((H, W), bool); m[H - hh:H, 0:ww] = a
+        add = np.zeros_like(m); add[:, 1:] = m[:, :-1]; add &= ~m; mid = H - hh + hh // 2
+        out.append(([[('P', 0 if y < mid else 1) if m[y, x] else (('P', 2) if add[y, x] else None) for x in range(W)] for y in range(H)], W, H))
+    return out
